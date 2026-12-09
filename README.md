@@ -1,6 +1,7 @@
 # Práctica MiniBiblioteca
 -Alumno=>Raúl Gorlat Castro
 -Curso=>2ºDAW
+-URL Práctica=>raws.hopto.org
 En esta práctica, se ha desarrollado una minibiblioteca en la que se pueden registrar libros y autores si eres administrador, no obstante si los permisos son de lector, no se podrá registrar ni libros ni autores y si inicias sesion, saldrá por pantalla el error 403
 
 Instalación=>Pasos para poder revisar la práctica
