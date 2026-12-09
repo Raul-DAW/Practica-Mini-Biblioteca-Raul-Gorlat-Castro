@@ -62,10 +62,7 @@ La aplicación permite:
 También se han añadido funciones de edición y eliminación de autores y libros(Dado en clase).
 
 ## Validaciones en la creación de libros y autores
-
-### Autor
-
-Se validan los siguientes campos:
+En autor,  validan los siguientes campos:
 
 - Nombre obligatorio, máximo 100 caracteres.
 - Apellidos obligatorios, máximo 150 caracteres.
@@ -74,9 +71,7 @@ Se validan los siguientes campos:
 
 El conjunto formado por nombre y apellidos no puede repetirse.
 
-### Libro
-
-Se validan los siguientes campos:
+En libro, se validan los siguientes campos:
 
 - Autor obligatorio.
 - Título obligatorio, máximo 200 caracteres.
@@ -90,4 +85,4 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // Rutas de administración
 });
 
-Seguridad=>Archivos y carpetas como .env o /vendor no se incluyen en el repositorio para usar una buena praxis (además tienen datos confidenciales que no son recomendables subir a un repositorio). Dichos elementos están incluidos en `.gitignore`. para que no se suban.
+Seguridad=>Archivos y carpetas como .env o /vendor no se incluyen en el repositorio para usar una buena praxis (además tienen datos confidenciales que no son recomendables subir a un repositorio). Dichos elementos están incluidos en .gitignore. para que no se suban.
