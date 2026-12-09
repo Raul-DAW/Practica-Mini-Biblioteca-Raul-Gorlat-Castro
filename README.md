@@ -1,58 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Práctica MiniBiblioteca
+-Alumno=>Raúl Gorlat Castro
+-Curso=>2ºDAW
+En esta práctica, se ha desarrollado una minibiblioteca en la que se pueden registrar libros y autores si eres administrador, no obstante si los permisos son de lector, no se podrá registrar ni libros ni autores y si inicias sesion, saldrá por pantalla el error 403
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Instalación=>Pasos para poder revisar la práctica
 
-## About Laravel
+Paso 1=>Clona el repositorio con el comando git clone y después, entra en la carpeta del proyecto e instala las dependencias de php con composer install
+Paso 2=>Instalar las dependencias de JavaScript con npm install(es necesario ya que cuando en la práctica se realizaron los comandos composer require laravel/ui y php artisan ui bootstrap –auth y de forma auutomática, implementa javascript haciendo que sea necesario instalar dichas dependencias para la visualización del proyecto)
+Paso 3=>Compilar los archivos del frontend: npm run build
+Paso 4=>Crear el archivo .env ya que sin este archivo, no se guadaran los datos del usuario adminitrador. Para crearlo, se usará el archivo .env de ejemplo que se creo y se realizará con el comando cp .env.example .envy después se generará la clave de la aplicación:con el comando php artisan key:generate
+Paso 5=>Crear una base de datos llamada biblioteca y crear un usuario MySQL con permisos sobre dicha base de datos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Después configurar en el archivo `.env` los datos de conexión:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biblioteca
+DB_USERNAME=tuusuario_mysql
+DB_PASSWORD=tucontraseña_mysql
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+También configurar el idioma:
 
-## Contributing
+```env
+APP_LOCALE=es
+APP_FALLBACK_LOCALE=es
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Usuario administrador
 
-## Code of Conduct
+El administrador se crea mediante `AdminUserSeeder`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+En el archivo `.env` hay que configurar:
 
-## Security Vulnerabilities
+```env
+ADMIN_NAME=Administrador
+ADMIN_EMAIL=admin@biblioteca.com
+ADMIN_PASSWORD=contraseña_de_prueba
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Después ejecutar las migraciones:
 
-## License
+```bash
+php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Y ejecutar el seeder:
+
+```bash
+php artisan db:seed
+```
+
+## Credenciales de prueba
+
+### Administrador
+
+```text
+Email: admin@biblioteca.com
+Contraseña: contraseña_de_prueba
+```
+
+El administrador puede acceder a:
+
+```text
+/admin
+/autor
+/libro
+```
+
+### Usuario lector de prueba
+
+```text
+Email: lector@biblioteca.com
+Contraseña: 12345678
+```
+
+Este usuario se utiliza para comprobar el funcionamiento del middleware de administración.
+
+Si intenta acceder a:
+
+```text
+/admin
+/autor
+/libro
+```
+
+la aplicación devuelve:
+
+```text
+403 Acceso denegado
+```
+
+## Funcionalidades
+
+La aplicación permite:
+
+- Iniciar y cerrar sesión.
+- Acceso exclusivo del administrador a la zona de administración.
+- Crear autores.
+- Listar autores.
+- Crear libros.
+- Listar libros.
+- Relacionar cada libro con su autor.
+- Validar los datos introducidos en los formularios.
+- Mostrar mensajes de éxito y error.
+- Mostrar el número de autores y libros en el panel de administración.
+- Proteger las rutas mediante los middleware `auth` y `admin`.
+
+También se han añadido funciones de edición y eliminación de autores y libros.
+
+## Validaciones
+
+### Autor
+
+Se validan los siguientes campos:
+
+- Nombre obligatorio, máximo 100 caracteres.
+- Apellidos obligatorios, máximo 150 caracteres.
+- Nacionalidad opcional, máximo 60 caracteres.
+- Fecha de nacimiento opcional y anterior a la fecha actual.
+
+El conjunto formado por nombre y apellidos no puede repetirse.
+
+### Libro
+
+Se validan los siguientes campos:
+
+- Autor obligatorio.
+- Título obligatorio, máximo 200 caracteres.
+- ISBN obligatorio, único y formado por 10 o 13 dígitos sin guiones.
+- Año de publicación entre 1000 y el año actual.
+- Número de páginas opcional y mínimo 1.
+- Sinopsis opcional, máximo 2000 caracteres.
+
+## Middleware
+
+La aplicación utiliza un middleware llamado:
+
+```text
+AdminMiddleware
+```
+
+Este middleware comprueba que el usuario autenticado tenga:
+
+```text
+role = admin
+```
+
+En caso contrario devuelve:
+
+```text
+403 Acceso denegado
+```
+
+El alias `admin` está registrado en:
+
+```text
+bootstrap/app.php
+```
+
+Las rutas de administración utilizan:
+
+```php
+Route::middleware(['auth', 'admin'])->group(function () {
+    // Rutas de administración
+});
+```
+
+## Seguridad
+
+Los siguientes archivos y carpetas no se incluyen en el repositorio:
+
+```text
+.env
+/vendor
+/node_modules
+```
+
+Estos elementos están incluidos en `.gitignore`.
+
+No se deben utilizar contraseñas personales o reales en las credenciales de prueba.
+
+## Autor
+
+Práctica desarrollada para el módulo DWES.
