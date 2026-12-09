@@ -9,92 +9,43 @@ Paso 1=>Clona el repositorio con el comando git clone y después, entra en la ca
 Paso 2=>Instalar las dependencias de JavaScript con npm install(es necesario ya que cuando en la práctica se realizaron los comandos composer require laravel/ui y php artisan ui bootstrap –auth y de forma auutomática, implementa javascript haciendo que sea necesario instalar dichas dependencias para la visualización del proyecto)
 Paso 3=>Compilar los archivos del frontend: npm run build
 Paso 4=>Crear el archivo .env ya que sin este archivo, no se guadaran los datos del usuario adminitrador. Para crearlo, se usará el archivo .env de ejemplo que se creo y se realizará con el comando cp .env.example .envy después se generará la clave de la aplicación:con el comando php artisan key:generate
-Paso 5=>Crear una base de datos llamada biblioteca y crear un usuario MySQL con permisos sobre dicha base de datos.
+Paso 5=>Crear una base de datos llamada biblioteca(Para crearla primero entras en mysql con sudo mysql o mysql -u root -p dependiendo de como lo esté configurado) y después dentro de la base de datos, ejecuta CREATE DATABASE IF NOT EXISTS biblioteca; y después crea un usuario para la aplicación con el comando:
 
-Después configurar en el archivo `.env` los datos de conexión:
+CREATE USER IF NOT EXISTS 'bibliotecaUser'@'localhost'
+IDENTIFIED BY 'Biblioteca.Psswrd_02';
 
-```env
+y después será necesario darle permisos sobre la base de datos con el comando:
+
+GRANT ALL PRIVILEGES ON biblioteca.*
+TO 'bibliotecaUser'@'localhost';
+
+y por último, aplicar los cambios con el comando FLUSH PRIVILEGES; Y SALIR DE MySQL con EXIT;
+
+Paso 6=>Configurar en el archivo `.env` los datos de conexión con la base de datos y el idioma:
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=biblioteca
-DB_USERNAME=tuusuario_mysql
-DB_PASSWORD=tucontraseña_mysql
-```
+DB_USERNAME=bibliotecaUser
+DB_PASSWORD=Biblioteca.Psswrd_02
 
-También configurar el idioma:
-
-```env
 APP_LOCALE=es
 APP_FALLBACK_LOCALE=es
-```
 
-## Usuario administrador
 
-El administrador se crea mediante `AdminUserSeeder`.
-
-En el archivo `.env` hay que configurar:
-
-```env
+Paso 7=>Crear el usuario administrador. El administrador se crea mediante `AdminUserSeeder`y en  el archivo `.env` hay que configurar:
 ADMIN_NAME=Administrador
 ADMIN_EMAIL=admin@biblioteca.com
 ADMIN_PASSWORD=contraseña_de_prueba
-```
-
-Después ejecutar las migraciones:
-
-```bash
-php artisan migrate
-```
-
-Y ejecutar el seeder:
-
-```bash
+Después será necesario ejecutar las migraciones para crea las tablas de la aplicación a partir de las migraciones definidas en el proyecto "php artisan migrate" y  ejecutar el seeder para crear el usuario administrador con los datos configurados en el archivo .env.
 php artisan db:seed
-```
 
-## Credenciales de prueba
-
-### Administrador
-
-```text
+Paso 8=>Inicia sesión en el sitio web e ingresa el usuario y contraseña creados para pder acceder a /admin, /libro y /autor
 Email: admin@biblioteca.com
 Contraseña: contraseña_de_prueba
-```
-
-El administrador puede acceder a:
-
-```text
-/admin
-/autor
-/libro
-```
-
-### Usuario lector de prueba
-
-```text
-Email: lector@biblioteca.com
-Contraseña: 12345678
-```
-
-Este usuario se utiliza para comprobar el funcionamiento del middleware de administración.
-
-Si intenta acceder a:
-
-```text
-/admin
-/autor
-/libro
-```
-
-la aplicación devuelve:
-
-```text
-403 Acceso denegado
-```
+-Si se intenta acceder con una cuenta que no es un administrador, saldrá por pantalla el error 403
 
 ## Funcionalidades
-
 La aplicación permite:
 
 - Iniciar y cerrar sesión.
@@ -108,10 +59,9 @@ La aplicación permite:
 - Mostrar mensajes de éxito y error.
 - Mostrar el número de autores y libros en el panel de administración.
 - Proteger las rutas mediante los middleware `auth` y `admin`.
+También se han añadido funciones de edición y eliminación de autores y libros(Dado en clase).
 
-También se han añadido funciones de edición y eliminación de autores y libros.
-
-## Validaciones
+## Validaciones en la creación de libros y autores
 
 ### Autor
 
@@ -135,54 +85,9 @@ Se validan los siguientes campos:
 - Número de páginas opcional y mínimo 1.
 - Sinopsis opcional, máximo 2000 caracteres.
 
-## Middleware
-
-La aplicación utiliza un middleware llamado:
-
-```text
-AdminMiddleware
-```
-
-Este middleware comprueba que el usuario autenticado tenga:
-
-```text
-role = admin
-```
-
-En caso contrario devuelve:
-
-```text
-403 Acceso denegado
-```
-
-El alias `admin` está registrado en:
-
-```text
-bootstrap/app.php
-```
-
-Las rutas de administración utilizan:
-
-```php
+Middleware=>La aplicación utiliza un middleware llamado AdminMiddleware para compruebar que el usuario autenticado tenga como role "admin" y sino, devuelve el error 403 .El alias `admin` está registrado en bootstrap/app.php y las rutas de administración utilizan:
 Route::middleware(['auth', 'admin'])->group(function () {
     // Rutas de administración
 });
-```
 
-## Seguridad
-
-Los siguientes archivos y carpetas no se incluyen en el repositorio:
-
-```text
-.env
-/vendor
-/node_modules
-```
-
-Estos elementos están incluidos en `.gitignore`.
-
-No se deben utilizar contraseñas personales o reales en las credenciales de prueba.
-
-## Autor
-
-Práctica desarrollada para el módulo DWES.
+Seguridad=>Archivos y carpetas como .env o /vendor no se incluyen en el repositorio para usar una buena praxis (además tienen datos confidenciales que no son recomendables subir a un repositorio). Dichos elementos están incluidos en `.gitignore`. para que no se suban.
